@@ -15,6 +15,13 @@
       "when": 1796263288016,
       "tag": "0001_create_core_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796263382600,
+      "tag": "0002_brand_kit_on_signup",
+      "breakpoints": true
     }
   ]
 }
