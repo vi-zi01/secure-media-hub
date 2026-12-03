@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Storage: user files live under `<user_id>/...` in buckets brand-assets, listing-photos, generated-media; RLS matches the first folder to auth.uid() (owner-only access). Buckets are private because the workspace blocks public buckets; serve files via signed URLs.
