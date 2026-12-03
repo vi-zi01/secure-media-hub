@@ -14,7 +14,236 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      brand_kits: {
+        Row: {
+          accent_color: string | null
+          agency_name: string | null
+          agent_headshot_url: string | null
+          agent_name: string | null
+          agent_phone: string | null
+          created_at: string
+          credits_balance: number | null
+          default_language: string | null
+          default_outro_video_url: string | null
+          elevenlabs_voice_id: string | null
+          id: string
+          logo_url: string | null
+          primary_color: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accent_color?: string | null
+          agency_name?: string | null
+          agent_headshot_url?: string | null
+          agent_name?: string | null
+          agent_phone?: string | null
+          created_at?: string
+          credits_balance?: number | null
+          default_language?: string | null
+          default_outro_video_url?: string | null
+          elevenlabs_voice_id?: string | null
+          id?: string
+          logo_url?: string | null
+          primary_color?: string | null
+          user_id?: string
+        }
+        Update: {
+          accent_color?: string | null
+          agency_name?: string | null
+          agent_headshot_url?: string | null
+          agent_name?: string | null
+          agent_phone?: string | null
+          created_at?: string
+          credits_balance?: number | null
+          default_language?: string | null
+          default_outro_video_url?: string | null
+          elevenlabs_voice_id?: string | null
+          id?: string
+          logo_url?: string | null
+          primary_color?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      campaign_reels: {
+        Row: {
+          created_at: string
+          email_snippet: string | null
+          final_video_url: string | null
+          id: string
+          intro_video_url: string | null
+          language_code: string | null
+          language_name: string | null
+          listing_id: string
+          music_track: string | null
+          outro_video_url: string | null
+          pip_enabled: boolean | null
+          pip_position: string | null
+          reel_type: string | null
+          render_status: string | null
+          script_text: string | null
+          sms_teaser: string | null
+          social_caption: string | null
+          title: string | null
+          voiceover_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email_snippet?: string | null
+          final_video_url?: string | null
+          id?: string
+          intro_video_url?: string | null
+          language_code?: string | null
+          language_name?: string | null
+          listing_id: string
+          music_track?: string | null
+          outro_video_url?: string | null
+          pip_enabled?: boolean | null
+          pip_position?: string | null
+          reel_type?: string | null
+          render_status?: string | null
+          script_text?: string | null
+          sms_teaser?: string | null
+          social_caption?: string | null
+          title?: string | null
+          voiceover_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          email_snippet?: string | null
+          final_video_url?: string | null
+          id?: string
+          intro_video_url?: string | null
+          language_code?: string | null
+          language_name?: string | null
+          listing_id?: string
+          music_track?: string | null
+          outro_video_url?: string | null
+          pip_enabled?: boolean | null
+          pip_position?: string | null
+          reel_type?: string | null
+          render_status?: string | null
+          script_text?: string | null
+          sms_teaser?: string | null
+          social_caption?: string | null
+          title?: string | null
+          voiceover_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_reels_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      listing_assets: {
+        Row: {
+          camera_motion: string | null
+          clip_status: string | null
+          created_at: string
+          enhancement_label: string | null
+          generated_clip_url: string | null
+          id: string
+          is_ai_enhanced: boolean | null
+          listing_id: string
+          original_image_url: string | null
+          room_type: string | null
+          walkthrough_order: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          camera_motion?: string | null
+          clip_status?: string | null
+          created_at?: string
+          enhancement_label?: string | null
+          generated_clip_url?: string | null
+          id?: string
+          is_ai_enhanced?: boolean | null
+          listing_id: string
+          original_image_url?: string | null
+          room_type?: string | null
+          walkthrough_order?: number | null
+        }
+        Update: {
+          camera_motion?: string | null
+          clip_status?: string | null
+          created_at?: string
+          enhancement_label?: string | null
+          generated_clip_url?: string | null
+          id?: string
+          is_ai_enhanced?: boolean | null
+          listing_id?: string
+          original_image_url?: string | null
+          room_type?: string | null
+          walkthrough_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_assets_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      listings: {
+        Row: {
+          address: string | null
+          baths: number | null
+          beds: number | null
+          cars: number | null
+          created_at: string
+          floor_plan_url: string | null
+          id: string
+          is_public_preview: boolean | null
+          local_highlights: Json | null
+          price_display: string | null
+          share_token: string
+          status: string | null
+          user_id: string
+          vendor_approved: boolean | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          baths?: number | null
+          beds?: number | null
+          cars?: number | null
+          created_at?: string
+          floor_plan_url?: string | null
+          id?: string
+          is_public_preview?: boolean | null
+          local_highlights?: Json | null
+          price_display?: string | null
+          share_token?: string
+          status?: string | null
+          user_id?: string
+          vendor_approved?: boolean | null
+        }
+        Update: {
+          address?: string | null
+          baths?: number | null
+          beds?: number | null
+          cars?: number | null
+          created_at?: string
+          floor_plan_url?: string | null
+          id?: string
+          is_public_preview?: boolean | null
+          local_highlights?: Json | null
+          price_display?: string | null
+          share_token?: string
+          status?: string | null
+          user_id?: string
+          vendor_approved?: boolean | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

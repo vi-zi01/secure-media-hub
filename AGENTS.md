@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Storage: user files live under `<user_id>/...` in buckets brand-assets, listing-photos, generated-media; RLS matches the first folder to auth.uid() (owner-only access). Buckets are private because the workspace blocks public buckets; serve files via signed URLs.
+- Data ownership: brand_kits and listings carry user_id (plain uuid, default auth.uid(), no FK to auth.users per Cloud rule); listing_assets and campaign_reels are owned via their listing (RLS EXISTS on listings.user_id).
