@@ -159,15 +159,26 @@ export function FileTile({
   url: string;
   onRemove: () => void;
 }) {
+  const [failed, setFailed] = useState(false);
   return (
     <div className="relative overflow-hidden rounded-lg border bg-card">
-      <img
-        src={url}
-        alt={name}
-        width={300}
-        height={200}
-        className="aspect-[4/3] w-full object-cover"
-      />
+      {!url ? (
+        <div className="aspect-[4/3] w-full bg-muted" />
+      ) : failed ? (
+        <div
+          role="alert"
+          className="flex aspect-[4/3] items-center justify-center bg-muted p-3 text-center text-xs text-destructive"
+        >
+          Preview couldn't load. Remove this photo and try a JPG or PNG.
+        </div>
+      ) : (
+        <img
+          src={url}
+          alt={name}
+          className="aspect-[4/3] w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      )}
       <button
         type="button"
         aria-label={`Remove ${name}`}
