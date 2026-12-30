@@ -4,13 +4,11 @@ import {
   Film,
   Images,
   ArrowLeft,
-  Play,
   Clock,
   CheckCircle2,
   BedDouble,
   Bath,
   Car,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -22,6 +20,7 @@ import {
   PageError,
   MissingPage,
 } from "@/components/campaign-ui";
+import { ReelScript } from "@/components/reel-script";
 import { campaignOptions } from "@/lib/campaign-queries";
 import { reelTabs } from "@/lib/campaign-rules";
 export const Route = createFileRoute("/_authenticated/campaign/$listingId")({
@@ -116,20 +115,7 @@ function Studio() {
                     Studio preview
                   </span>
                 </div>
-                <div className="flex min-h-56 flex-col items-center justify-center rounded-xl border border-dashed bg-muted/20 p-6 text-center">
-                  <span className="mb-4 rounded-full bg-primary/10 p-4 text-primary">
-                    <Play className="size-6" />
-                  </span>
-                  <h3 className="font-bold">The story starts here</h3>
-                  <p className="mt-2 max-w-sm text-xs leading-5 text-muted-foreground">
-                    Your photos are uploaded. Script, voiceover and reel rendering will appear here
-                    when generation is connected.
-                  </p>
-                  <span className="mt-5 flex items-center gap-2 text-xs text-primary">
-                    <Sparkles className="size-3.5" />
-                    Campaign saved as analyzing
-                  </span>
-                </div>
+                <ReelScript listingId={listingId} status={listing.status} title={r} />
                 <div className="mb-4 mt-7 flex items-center gap-2">
                   <Images className="size-4 text-primary" />
                   <h3 className="text-sm font-bold">Listing photos</h3>
