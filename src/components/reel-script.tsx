@@ -11,7 +11,7 @@ export function ReelScript({ listingId, status, title }: { listingId: string; st
   const { data: reel } = useQuery({
     queryKey: ["reel", listingId, title],
     queryFn: async () => {
-      const { data, error } = await supabase.from("campaign_reels").select("*").eq("listing_id", listingId).eq("title", title).maybeSingle();
+      const { data, error } = await supabase.from("campaign_reels").select("*").eq("listing_id", listingId).eq("title", title).order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -35,6 +35,11 @@ export function ReelScript({ listingId, status, title }: { listingId: string; st
             <p className="whitespace-pre-wrap text-muted-foreground">{value}</p>
           </div>
         ))}
+        <Button variant="outline" disabled={run.isPending} onClick={() => run.mutate()}>
+          {run.isPending ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Sparkles className="mr-2 size-4" />}
+          {run.isPending ? "Regenerating…" : "Regenerate all four (free)"}
+        </Button>
+        {run.error && <p role="alert" className="text-destructive">{run.error.message}</p>}
       </div>
     );
 
