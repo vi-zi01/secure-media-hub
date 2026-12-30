@@ -55,12 +55,21 @@ function AuthPage() {
           {isSignIn ? "Welcome back" : "Create your account"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {isSignIn ? "Sign in with your email and password." : "Start with your email and a password."}
+          {isSignIn
+            ? "Sign in with your email and password."
+            : "Start with your email and a password."}
         </p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
@@ -74,7 +83,11 @@ function AuthPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
           {notice && <p className="text-sm text-foreground">{notice}</p>}
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Please wait…" : isSignIn ? "Sign in" : "Create account"}
@@ -85,7 +98,11 @@ function AuthPage() {
           <button
             type="button"
             className="font-medium text-foreground underline-offset-4 hover:underline"
-            onClick={() => { setMode(isSignIn ? "signup" : "signin"); setError(null); setNotice(null); }}
+            onClick={() => {
+              setMode(isSignIn ? "signup" : "signin");
+              setError(null);
+              setNotice(null);
+            }}
           >
             {isSignIn ? "Sign up" : "Sign in"}
           </button>

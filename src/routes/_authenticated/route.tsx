@@ -13,6 +13,10 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthenticatedLayout() {
- const {user}=Route.useRouteContext();
- return <WorkspaceShell userId={user.id} email={user.email ?? "Agent"}><Outlet/></WorkspaceShell>;
+  const { user } = Route.useRouteContext();
+  return (
+    <WorkspaceShell userId={user.id} email={user.email ?? "Agent"}>
+      <Outlet />
+    </WorkspaceShell>
+  );
 }

@@ -13,6 +13,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedBrandKitRouteImport } from './routes/_authenticated/brand-kit'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedNewRouteImport } from './routes/_authenticated/new'
 import { Route as AuthenticatedCampaignListingIdRouteImport } from './routes/_authenticated/campaign.$listingId'
 
@@ -35,6 +36,11 @@ const AuthenticatedBrandKitRoute = AuthenticatedBrandKitRouteImport.update({
   path: '/brand-kit',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedNewRoute = AuthenticatedNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -51,12 +57,14 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
   '/brand-kit': typeof AuthenticatedBrandKitRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/new': typeof AuthenticatedNewRoute
   '/campaign/$listingId': typeof AuthenticatedCampaignListingIdRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/brand-kit': typeof AuthenticatedBrandKitRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/new': typeof AuthenticatedNewRoute
   '/': typeof AuthenticatedIndexRoute
   '/campaign/$listingId': typeof AuthenticatedCampaignListingIdRoute
@@ -66,20 +74,34 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/brand-kit': typeof AuthenticatedBrandKitRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/new': typeof AuthenticatedNewRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/campaign/$listingId': typeof AuthenticatedCampaignListingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/brand-kit' | '/new' | '/campaign/$listingId'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/brand-kit'
+    | '/dashboard'
+    | '/new'
+    | '/campaign/$listingId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/auth' | '/brand-kit' | '/new' | '/' | '/campaign/$listingId'
+  to:
+    | '/auth'
+    | '/brand-kit'
+    | '/dashboard'
+    | '/new'
+    | '/'
+    | '/campaign/$listingId'
   id:
     | '__root__'
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/brand-kit'
+    | '/_authenticated/dashboard'
     | '/_authenticated/new'
     | '/_authenticated/'
     | '/_authenticated/campaign/$listingId'
@@ -120,6 +142,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBrandKitRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/new': {
       id: '/_authenticated/new'
       path: '/new'
@@ -139,6 +168,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBrandKitRoute: typeof AuthenticatedBrandKitRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedNewRoute: typeof AuthenticatedNewRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedCampaignListingIdRoute: typeof AuthenticatedCampaignListingIdRoute
@@ -146,6 +176,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBrandKitRoute: AuthenticatedBrandKitRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedNewRoute: AuthenticatedNewRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedCampaignListingIdRoute: AuthenticatedCampaignListingIdRoute,
